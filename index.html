@@ -143,7 +143,7 @@ p{margin:0}
 /* Services */
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .svc{position:relative;padding:28px 24px 26px;border-radius:20px;background:linear-gradient(160deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s;transform-style:preserve-3d;display:grid;gap:12px;align-content:start;min-width:0}
-.svc::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--gold-hi) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.svc::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--gold-hi) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
 .svc:hover{border-color:rgba(212,166,74,.5);box-shadow:0 30px 60px -30px rgba(212,166,74,.35)}
 .svc:hover::before{opacity:1;animation:spin 3s linear infinite}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -349,6 +349,48 @@ footer{padding-block:56px 40px;background:var(--ink)}
 .cb-form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold-grad);color:#1a1305;cursor:pointer;display:grid;place-items:center;flex:none}
 .cb-form button svg{width:20px;height:20px}
 
+
+/* Cart */
+.svc-act{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.svc-act .go{margin-top:0}
+.add-cart{font:inherit;display:inline-flex;align-items:center;gap:6px;padding:.55rem .95rem;border-radius:999px;border:1px solid rgba(212,166,74,.55);background:transparent;color:var(--gold-hi);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.add-cart svg{width:15px;height:15px;transition:transform .35s}
+.add-cart:hover{background:var(--gold);color:#1a1305}
+.add-cart:active{transform:scale(.94)}
+.add-cart.added{background:var(--gold-grad);color:#1a1305;border-color:transparent}
+.add-cart.added svg{transform:rotate(45deg)}
+.cart-fab{position:fixed;right:calc(env(safe-area-inset-right,0px) + 22px);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:81;width:54px;height:54px;border-radius:50%;border:1px solid rgba(212,166,74,.6);background:var(--ink-3);color:var(--gold-hi);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.8);transform:scale(0);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.cart-fab.show{transform:scale(1)}
+.cart-fab.bump{animation:bump .5s}
+.cart-fab svg{width:24px;height:24px}
+.cart-fab b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--gold-grad);color:#1a1305;font-size:.75rem;display:grid;place-items:center;border:2px solid var(--ink)}
+@keyframes bump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.92)}}
+.cart-fly{position:fixed;z-index:120;width:14px;height:14px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 16px var(--gold);pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.7,1),opacity .7s}
+.cart-ov{position:fixed;inset:0;z-index:110;background:rgba(5,5,4,.6);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.cart-ov.on{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:111;width:400px;max-width:100%;background:var(--ink-2);border-left:1px solid rgba(212,166,74,.35);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.9,.2,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);box-shadow:-30px 0 60px -20px rgba(0,0,0,.8)}
+.cart.on{transform:none}
+.cart-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--line)}
+.cart-head h3{font-size:1.3rem;font-weight:700}
+.cart-head small{display:block;color:var(--muted);font-family:var(--f-body);font-size:.8rem;font-weight:500;letter-spacing:0;margin-top:2px}
+.cart-list{flex:1 1 auto;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:14px 20px;display:grid;gap:10px;align-content:start}
+.cart-list li{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--ink-3);animation:msgIn .35s}
+.cart-list li .n{flex:1;min-width:0;font-weight:700;font-size:.95rem}
+.cart-list li .v{font-family:var(--f-display);font-weight:700;color:var(--gold-hi);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cart-list li .v.ask{font-family:var(--f-body);font-size:.8rem;color:var(--muted)}
+.cart-list li button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;flex:none;font-size:1rem;transition:all .25s}
+.cart-list li button:hover{border-color:var(--pole-red);color:#fff;background:var(--pole-red)}
+.cart-empty{color:var(--muted);text-align:center;padding:40px 10px}
+.cart-foot{flex:none;padding:18px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--ink-3)}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+.cart-total span{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cart-total b{font-family:var(--f-display);font-size:2rem;font-weight:900}
+.cart-note{color:var(--muted);font-size:.8rem}
+.cart-foot .btn{width:100%}
+.btn-wa{background:var(--wa);color:#fff;border-color:transparent;box-shadow:0 10px 30px -10px rgba(37,211,102,.6)}
+.btn-wa:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.cart-clear{font:inherit;background:none;border:0;color:var(--muted);font-size:.8rem;text-decoration:underline;cursor:pointer;justify-self:center}
+
 /* Reveal */
 .rv{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv.pending{opacity:0;transform:translateY(40px)}
@@ -465,41 +507,41 @@ footer{padding-block:56px 40px;background:var(--ink)}
       <p>Preço justo e acabamento caprichado. Escolha o serviço, reserve o horário pela agenda online e chegue só para relaxar na cadeira.</p>
     </div>
     <div class="svc-grid">
-      <article class="svc rv tilt" style="--d:0s">
+      <article class="svc rv tilt" style="--d:0s" data-id="corte" data-name="Corte" data-price="30">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
         <h3>Corte</h3>
         <p>Degradê, social, tesoura ou máquina. Acabamento na navalha e finalização com produto.</p>
         <div class="price"><small>R$</small><b class="gold-text">30</b></div>
-        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="svc-act"><button type="button" class="add-cart" aria-label="Adicionar Corte ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button><a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
-      <article class="svc rv tilt" style="--d:.08s">
+      <article class="svc rv tilt" style="--d:.08s" data-id="barba" data-name="Barba" data-price="30">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9c0 6 3.6 11 8 11s8-5 8-11"/><path d="M8 13c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5"/><path d="M4 9V5M20 9V5"/></svg></div>
         <h3>Barba</h3>
         <p>Desenho, alinhamento e toalha quente. Barba no formato certo para o seu rosto.</p>
         <div class="price"><small>R$</small><b class="gold-text">30</b></div>
-        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="svc-act"><button type="button" class="add-cart" aria-label="Adicionar Barba ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button><a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
-      <article class="svc feat rv tilt" style="--d:.16s">
+      <article class="svc feat rv tilt" style="--d:.16s" data-id="combo" data-name="Combo Corte + Barba" data-price="60">
         <span class="tag">Combo</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l4 10h12l4-10-5 3-5-7-5 7z"/></svg></div>
         <h3>Corte + Barba</h3>
         <p>A experiência completa da Bozza. Visual renovado da cabeça à barba numa só visita.</p>
         <div class="price"><small>R$</small><b class="gold-text">60</b></div>
-        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar combo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="svc-act"><button type="button" class="add-cart" aria-label="Adicionar Combo Corte + Barba ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button><a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar combo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
-      <article class="svc rv tilt" style="--d:.24s">
+      <article class="svc rv tilt" style="--d:.24s" data-id="kids" data-name="Corte Kids" data-price="0">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/><path d="M9 6c1 1 5 1 6-1"/></svg></div>
         <h3>Kids</h3>
         <p>Corte infantil com paciência e estilo. Do clássico ao risquinho que eles adoram.</p>
         <div class="price"><span class="ask">Valor no agendamento</span></div>
-        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Ver valor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="svc-act"><button type="button" class="add-cart" aria-label="Adicionar Corte Kids ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button><a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Ver valor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
-      <article class="svc rv tilt" style="--d:.32s">
+      <article class="svc rv tilt" style="--d:.32s" data-id="protese" data-name="Prótese capilar (avaliação)" data-price="0">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M5 12c0 4 3 8 7 8s7-4 7-8"/><path d="M7 9c2-1 4-1.5 5-1.5S15 8 17 9"/><path d="M12 3v2"/></svg></div>
         <h3>Prótese capilar</h3>
         <p>Aplicação e manutenção com discrição e naturalidade. Autoestima de volta no espelho.</p>
         <div class="price"><span class="ask">Sob avaliação</span></div>
-        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar avaliação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="svc-act"><button type="button" class="add-cart" aria-label="Adicionar Prótese capilar (avaliação) ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button><a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar avaliação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
     </div>
   </div>
@@ -691,6 +733,22 @@ footer{padding-block:56px 40px;background:var(--ink)}
   </form>
 </section>
 
+
+<!-- Cart (only appears after adding a service) -->
+<button class="cart-fab" id="cartFab" type="button" aria-label="Abrir carrinho" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><b id="cartCount">0</b></button>
+<div class="cart-ov" id="cartOv"></div>
+<aside class="cart" id="cart" aria-label="Carrinho de serviços" aria-hidden="true">
+  <div class="cart-head"><div><h3>Seu carrinho</h3><small>Serviços escolhidos para a sua visita</small></div><button class="cb-x" id="cartX" type="button" aria-label="Fechar carrinho">×</button></div>
+  <ul class="cart-list" id="cartList"></ul>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><b class="gold-text" id="cartTotal">R$ 0</b></div>
+    <p class="cart-note" id="cartNote" hidden>Kids e prótese capilar têm valor confirmado no atendimento.</p>
+    <a class="btn btn-wa" id="cartWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar pedido no WhatsApp</a>
+    <a class="btn btn-gold" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Escolher horário na agenda</a>
+    <button class="cart-clear" id="cartClear" type="button">Esvaziar carrinho</button>
+  </div>
+</aside>
+
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" id="lbX" aria-label="Fechar">×</button><img alt="" id="lbImg"></div>
 
 <script>
@@ -793,7 +851,7 @@ lb.addEventListener('click', e => { if (e.target !== lbImg) closeLb(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); closeChat(); } });
 
 /* Copy address */
-$('#copyAddr').addEventListener('click', e => {
+$('#copyAddr').addEventListener('click', e => { const btn = e.currentTarget;
   const b = e.currentTarget, txt = $('#addr').textContent;
   const ok = () => { b.textContent = 'Endereço copiado ✓'; setTimeout(() => b.textContent = 'Copiar endereço', 2200); };
   try { navigator.clipboard.writeText(txt).then(ok, () => { selectText(); }); } catch (_) { selectText(); }
@@ -803,6 +861,69 @@ $('#yr').textContent = new Date().getFullYear();
 
 /* WhatsApp hint */
 setTimeout(() => { const w = $('#waFloat'); w.classList.add('hint'); setTimeout(() => w.classList.remove('hint'), 5000); }, 6000);
+
+
+/* ===== Carrinho ===== */
+(() => {
+  const fab = $('#cartFab'), drawer = $('#cart'), ov = $('#cartOv'), list = $('#cartList'), count = $('#cartCount'), total = $('#cartTotal'), note = $('#cartNote'), wa = $('#cartWa');
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('bozzaCart') || '[]'); } catch (_) { cart = []; }
+  const save = () => { try { localStorage.setItem('bozzaCart', JSON.stringify(cart)); } catch (_) {} };
+  const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+  function render() {
+    const n = cart.length;
+    fab.hidden = n === 0; requestAnimationFrame(() => fab.classList.toggle('show', n > 0));
+    count.textContent = n;
+    list.innerHTML = n ? '' : '<li class="cart-empty" style="border:0;background:none">Seu carrinho está vazio. Adicione um serviço para começar.</li>';
+    cart.forEach(it => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="n"></span><span class="v ${it.price ? '' : 'ask'}">${it.price ? brl(it.price) : 'a consultar'}</span><button type="button" aria-label="Remover">×</button>`;
+      li.querySelector('.n').textContent = it.name;
+      li.querySelector('button').addEventListener('click', () => remove(it.id));
+      list.appendChild(li);
+    });
+    const sum = cart.reduce((a, it) => a + it.price, 0);
+    total.textContent = brl(sum);
+    note.hidden = !cart.some(it => !it.price);
+    document.querySelectorAll('.svc[data-id]').forEach(c => {
+      const b = c.querySelector('.add-cart'), on = cart.some(it => it.id === c.dataset.id);
+      b.classList.toggle('added', on); b.querySelector('span').textContent = on ? 'Adicionado' : 'Adicionar';
+      b.setAttribute('aria-pressed', on);
+    });
+    const lines = cart.map(it => `• ${it.name}: ${it.price ? brl(it.price) : 'a consultar'}`).join('\n');
+    const msg = `Olá! Vim pelo site da Bozza Barber Club e quero agendar:\n${lines}\nTotal: ${brl(sum)}${note.hidden ? '' : ' (+ itens a consultar)'}\n\nQual o melhor horário disponível?`;
+    wa.href = CONFIG.whatsBarbearia ? `https://wa.me/${CONFIG.whatsBarbearia}?text=${encodeURIComponent(msg)}` : CONFIG.agenda;
+    save();
+  }
+  function remove(id) { cart = cart.filter(it => it.id !== id); render(); if (!cart.length) close(); }
+  function fly(from) {
+    if (reduce) return;
+    const r = from.getBoundingClientRect(), t = fab.getBoundingClientRect();
+    const d = document.createElement('div'); d.className = 'cart-fly';
+    d.style.left = (r.left + r.width / 2 - 7) + 'px'; d.style.top = (r.top + r.height / 2 - 7) + 'px';
+    document.body.appendChild(d);
+    const tx = (t.left + t.width / 2) - (r.left + r.width / 2) || (innerWidth - 50 - r.left), ty = (t.top + t.height / 2) - (r.top + r.height / 2) || (innerHeight - 120 - r.top);
+    requestAnimationFrame(() => { d.style.transform = `translate(${tx}px,${ty}px) scale(.6)`; d.style.opacity = '.3'; });
+    setTimeout(() => d.remove(), 750);
+  }
+  function open() { drawer.classList.add('on'); ov.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); }
+  function close() { drawer.classList.remove('on'); ov.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); }
+  document.querySelectorAll('.svc[data-id]').forEach(c => {
+    c.querySelector('.add-cart').addEventListener('click', e => { const btn = e.currentTarget;
+      const id = c.dataset.id;
+      if (cart.some(it => it.id === id)) { remove(id); return; }
+      cart.push({ id, name: c.dataset.name, price: +c.dataset.price });
+      const wasHidden = fab.hidden; render();
+      setTimeout(() => { fly(btn); setTimeout(() => { fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }, wasHidden ? 450 : 650); }, wasHidden ? 60 : 0);
+    });
+  });
+  fab.addEventListener('click', open);
+  ov.addEventListener('click', close);
+  $('#cartX').addEventListener('click', close);
+  $('#cartClear').addEventListener('click', () => { cart = []; render(); close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  render();
+})();
 
 /* ===== Chatbot ===== */
 const cb = $('#cb'), body = $('#cbBody'), quick = $('#cbQuick'), input = $('#cbInput'), launch = $('#cbLaunch'), teaser = $('#cbTeaser');
