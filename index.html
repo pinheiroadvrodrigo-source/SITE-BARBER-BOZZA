@@ -1,0 +1,878 @@
+<title>Bozza Barber Club</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Bozza Barber Club, barbearia em Leme/SP. Cortes, barba, kids e prótese capilar. Agende online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=Yellowtail&display=swap">
+<style>
+/* Layout: cinematic dark barbershop. Video hero, engraved gold display type, menu-board price list, barber-pole stripes as the recurring motif. Single dark theme by choice. */
+:root{
+  --ink:#0b0a08;        /* page ground, warm black */
+  --ink-2:#14120e;      /* raised surface */
+  --ink-3:#1d1a14;      /* cards */
+  --line:#3a3223;       /* hairlines */
+  --gold:#d4a64a;       /* brand gold */
+  --gold-hi:#f6dc94;    /* gold highlight */
+  --gold-lo:#8a6424;    /* gold shadow */
+  --cream:#f3ead8;      /* main text */
+  --muted:#a89c86;      /* secondary text */
+  --pole-red:#b8322c;
+  --pole-blue:#2c4f9e;
+  --wa:#25d366;
+  --f-display:"Cinzel","Trajan Pro",Georgia,serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-script:"Yellowtail","Brush Script MT",cursive;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  --gold-grad:linear-gradient(100deg,var(--gold-lo) 0%,var(--gold) 22%,var(--gold-hi) 42%,var(--gold) 60%,var(--gold-lo) 82%,var(--gold) 100%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:var(--ink);color:var(--cream);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.gold-text{background:var(--gold-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.eyebrow{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:.75rem}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.sec{padding-block:clamp(72px,10vw,128px);position:relative;overflow-x:clip}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(36px,5vw,56px);max-width:680px}
+.sec-head h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:.02em}
+.sec-head p{color:var(--muted);font-size:1.05rem;max-width:58ch}
+.script{font-family:var(--f-script);font-weight:400;color:var(--gold-hi);letter-spacing:0}
+
+/* Buttons */
+.btn{--b:var(--gold);display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:800;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--b);cursor:pointer;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,color .3s,background .3s;isolation:isolate;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-gold{background:var(--gold-grad);background-size:200% 100%;color:#1a1305;border-color:transparent;box-shadow:0 10px 30px -10px rgba(212,166,74,.6)}
+.btn-gold:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(212,166,74,.8)}
+.btn-ghost{background:rgba(11,10,8,.35);color:var(--cream);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:var(--gold);color:#1a1305;transform:translateY(-3px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s;z-index:-1}
+.btn:hover::after{transform:translateX(120%)}
+
+/* Preloader */
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader img{width:120px;height:120px;animation:pulseLogo 1.2s ease-in-out infinite}
+#loader .bar{width:140px;height:2px;background:var(--line);margin:22px auto 0;overflow:hidden;border-radius:2px}
+#loader .bar i{display:block;height:100%;width:40%;background:var(--gold-grad);animation:load 1s ease-in-out infinite}
+@keyframes pulseLogo{50%{transform:scale(1.06);filter:drop-shadow(0 0 24px rgba(212,166,74,.55))}}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+/* Scroll progress */
+#progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold-grad);z-index:70}
+
+/* Header */
+.hdr{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(11,10,8,.82);backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+.hdr-in{display:flex;align-items:center;gap:16px;height:72px;max-width:1280px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:calc(var(--gutter-r) + 70px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:46px;height:46px;transition:transform .6s}
+.brand:hover img{transform:rotate(-12deg) scale(1.05)}
+.brand b{font-family:var(--f-display);font-weight:900;letter-spacing:.12em;font-size:1.05rem;line-height:1}
+.brand small{display:block;font-family:var(--f-script);color:var(--gold);font-size:1rem;letter-spacing:0;font-weight:400}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.06em;padding:.55rem .85rem;border-radius:999px;color:var(--muted);position:relative;transition:color .3s}
+.nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:1px;background:var(--gold);transition:left .35s,right .35s}
+.nav a:hover{color:var(--cream)}
+.nav a:hover::after{left:.85rem;right:.85rem}
+.hdr .btn{padding:.7rem 1.15rem;font-size:.78rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;place-items:center;flex:none}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .35s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;background:rgba(11,10,8,.97);display:flex;flex-direction:column;justify-content:center;gap:8px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px));clip-path:circle(0 at calc(100% - 120px) 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.menu-open .mnav{clip-path:circle(150% at calc(100% - 120px) 36px);pointer-events:auto}
+.mnav a{font-family:var(--f-display);font-size:2rem;text-decoration:none;padding:.3rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s,color .3s}
+.mnav a:hover{color:var(--gold)}
+.menu-open .mnav a{opacity:1;transform:none}
+.menu-open .mnav a:nth-child(2){transition-delay:.05s}.menu-open .mnav a:nth-child(3){transition-delay:.1s}.menu-open .mnav a:nth-child(4){transition-delay:.15s}.menu-open .mnav a:nth-child(5){transition-delay:.2s}.menu-open .mnav a:nth-child(6){transition-delay:.25s}
+
+/* Hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-6% 0 0;z-index:-2}
+.hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 80% at 50% 0%,rgba(11,10,8,.2),rgba(11,10,8,.75) 60%,var(--ink) 100%),
+  linear-gradient(180deg,rgba(11,10,8,.55),rgba(11,10,8,.2) 35%,rgba(11,10,8,.92) 85%,var(--ink))}
+.hero-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(212,166,74,.22),transparent 65%);left:var(--mx,60%);top:var(--my,30%);transform:translate(-50%,-50%);pointer-events:none;z-index:-1;transition:left .25s ease-out,top .25s ease-out}
+.hero-in{width:100%;max-width:1180px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r);padding-top:140px;padding-bottom:clamp(56px,8vw,96px);display:grid;gap:22px}
+.rating{display:inline-flex;align-items:center;gap:10px;padding:.45rem .9rem .45rem .5rem;border:1px solid rgba(212,166,74,.4);border-radius:999px;background:rgba(11,10,8,.5);backdrop-filter:blur(8px);font-size:.85rem;width:max-content;max-width:100%;text-decoration:none}
+.rating .g{width:26px;height:26px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:800;color:#3b6fd6;font-size:.85rem;flex:none}
+.stars{color:var(--gold-hi);letter-spacing:2px}
+.hero h1{font-size:clamp(3.6rem,15vw,10rem);font-weight:900;letter-spacing:.06em;line-height:.9}
+.hero h1 .script{display:block;font-size:.42em;margin-top:.05em;margin-left:.15em;transform:rotate(-4deg);transform-origin:left;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-70deg);animation:chIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes chIn{to{opacity:1;transform:none}}
+.hero .lead{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:46ch;color:#e5dac3}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:.88rem;margin-top:8px}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:16px;height:16px;color:var(--gold)}
+.scroll-cue{position:absolute;right:var(--gutter-r);bottom:36px;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+.scroll-cue::after{content:"";width:1px;height:56px;background:linear-gradient(var(--gold),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* Barber pole stripe */
+.pole{height:10px;background:repeating-linear-gradient(-45deg,var(--pole-red) 0 14px,var(--cream) 14px 28px,var(--pole-blue) 28px 42px,var(--cream) 42px 56px);background-size:79.2px 100%;animation:pole 2.5s linear infinite;opacity:.9}
+@keyframes pole{to{background-position:79.2px 0}}
+
+/* Marquee */
+.marquee{border-block:1px solid var(--line);background:var(--ink-2);overflow:hidden;padding-block:20px}
+.marquee-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee span{font-family:var(--f-display);font-weight:700;font-size:clamp(1.2rem,3vw,1.8rem);letter-spacing:.14em;padding-inline:28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"✦";color:var(--gold);font-size:.8em}
+.marquee .o{color:transparent;-webkit-text-stroke:1px var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.svc{position:relative;padding:28px 24px 26px;border-radius:20px;background:linear-gradient(160deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s;transform-style:preserve-3d;display:grid;gap:12px;align-content:start;min-width:0}
+.svc::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--gold-hi) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.svc:hover{border-color:rgba(212,166,74,.5);box-shadow:0 30px 60px -30px rgba(212,166,74,.35)}
+.svc:hover::before{opacity:1;animation:spin 3s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.svc .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(212,166,74,.1);border:1px solid rgba(212,166,74,.3);color:var(--gold-hi);transition:transform .5s}
+.svc:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.svc .ico svg{width:28px;height:28px}
+.svc h3{font-size:1.35rem;font-weight:700;letter-spacing:.04em}
+.svc p{color:var(--muted);font-size:.95rem}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:6px;font-variant-numeric:tabular-nums}
+.price small{font-size:.8rem;color:var(--muted);font-weight:600}
+.price b{font-family:var(--f-display);font-size:2.2rem;font-weight:900;line-height:1}
+.price .ask{font-family:var(--f-body);font-size:.95rem;font-weight:700;color:var(--gold-hi);letter-spacing:.04em}
+.svc .tag{position:absolute;top:18px;right:18px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;padding:.35rem .7rem;border-radius:999px;background:var(--gold-grad);color:#1a1305}
+.svc.feat{background:radial-gradient(120% 100% at 100% 0%,rgba(212,166,74,.18),transparent 60%),linear-gradient(160deg,#241d12,var(--ink-2));border-color:rgba(212,166,74,.45)}
+.svc .go{margin-top:8px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:6px;width:max-content}
+.svc .go svg{width:16px;height:16px;transition:transform .3s}
+.svc .go:hover svg{transform:translateX(5px)}
+
+/* Experience */
+.exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.phone-vid{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:9/14;max-width:420px;width:100%;margin-inline:auto;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 8px var(--ink-2),0 0 0 9px var(--line)}
+.phone-vid video{width:100%;height:100%;object-fit:cover}
+.phone-vid .badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(11,10,8,.7);backdrop-filter:blur(8px);font-size:.85rem;border:1px solid var(--line)}
+.phone-vid .badge img{width:34px;height:34px;flex:none}
+.phone-vid .badge b{display:block;font-size:.88rem}
+.phone-vid .badge span{color:var(--muted);font-size:.78rem}
+.exp-copy{display:grid;gap:22px;min-width:0}
+.exp-copy h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:700}
+.exp-copy > p{color:var(--muted);font-size:1.05rem;max-width:56ch}
+.pillars{display:grid;gap:14px;margin:6px 0 0;padding:0;list-style:none}
+.pillars li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--ink-2);transition:transform .4s,border-color .4s}
+.pillars li:hover{transform:translateX(8px);border-color:rgba(212,166,74,.5)}
+.pillars svg{width:24px;height:24px;color:var(--gold);flex:none;margin-top:2px}
+.pillars b{display:block;font-size:1rem}
+.pillars span{color:var(--muted);font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.stat{text-align:center;padding:16px 8px;border-radius:16px;border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:.68rem;letter-spacing:.08em;overflow-wrap:anywhere;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:18px;cursor:zoom-in;background:var(--ink-3);border:1px solid var(--line)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal figure:nth-child(4){grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.85)}
+.gal figure:hover img{transform:scale(1.08);filter:saturate(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(11,10,8,.92));font-weight:700;font-size:.9rem;letter-spacing:.04em;transform:translateY(8px);opacity:.92;transition:transform .4s,opacity .4s}
+.gal figcaption small{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.gal figure:hover figcaption{transform:none;opacity:1}
+.ig-link{margin-top:26px;display:flex;justify-content:center}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:150;background:rgba(5,5,4,.94);display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#lb.on{opacity:1;visibility:visible}
+#lb img{max-height:86svh;border-radius:16px;transform:scale(.92);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#lb.on img{transform:none}
+#lb button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(16px,env(safe-area-inset-left,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--ink-2);color:var(--cream);font-size:1.4rem;cursor:pointer}
+
+/* Space */
+.space{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px}
+.space-main{position:relative;border-radius:24px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.space-main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.space-main .cap{position:absolute;left:20px;bottom:20px;right:20px;padding:18px 20px;border-radius:16px;background:rgba(11,10,8,.72);backdrop-filter:blur(10px);border:1px solid var(--line);display:grid;gap:4px}
+.space-main .cap b{font-family:var(--f-display);font-size:1.3rem}
+.space-main .cap span{color:var(--muted);font-size:.92rem}
+.space-side{display:grid;gap:18px;grid-template-rows:1fr auto}
+.space-side figure{margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:240px;position:relative}
+.space-side figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.2s}
+.space-side figure:hover img{transform:scale(1.06)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.82rem;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--ink-2);color:#e5dac3;display:inline-flex;gap:8px;align-items:center}
+.chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;position:relative}
+.step{padding:30px 24px;border-radius:20px;border:1px solid var(--line);background:var(--ink-2);display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--f-display);font-weight:900;font-size:5rem;line-height:1;position:absolute;right:16px;top:6px;color:transparent;-webkit-text-stroke:1px rgba(212,166,74,.35);transition:-webkit-text-stroke-color .4s,transform .6s}
+.step:hover::before{-webkit-text-stroke-color:var(--gold-hi);transform:translateY(-4px) rotate(-6deg)}
+.step h3{font-size:1.25rem;font-weight:700;max-width:14ch}
+.step p{color:var(--muted);font-size:.95rem;max-width:30ch}
+.step .k{font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* Reviews */
+.review{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,48px);border-radius:28px;border:1px solid rgba(212,166,74,.35);background:radial-gradient(80% 140% at 0% 0%,rgba(212,166,74,.16),transparent 60%),var(--ink-2);position:relative;overflow:hidden}
+.review .big{font-family:var(--f-display);font-weight:900;font-size:clamp(4rem,12vw,7rem);line-height:.9;font-variant-numeric:tabular-nums}
+.review .stars{font-size:1.5rem;letter-spacing:4px}
+.review .stars i{font-style:normal;display:inline-block;animation:starPop .6s backwards}
+.review h3{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:8px}
+.review p{color:var(--muted);max-width:50ch}
+@keyframes starPop{from{transform:scale(0) rotate(-90deg);opacity:0}}
+
+/* Location */
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.map{position:relative;border-radius:24px;overflow:hidden;min-height:380px;border:1px solid var(--line);background:
+  linear-gradient(rgba(212,166,74,.06) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(212,166,74,.06) 1px,transparent 1px) 0 0/44px 44px,
+  radial-gradient(circle at 50% 50%,#1f1b13,var(--ink-2) 70%);text-decoration:none;display:block}
+.map svg.streets{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:grid;justify-items:center}
+.pin .dot{width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold-grad);display:grid;place-items:center;box-shadow:0 14px 30px -6px rgba(0,0,0,.8);animation:bob 2.4s ease-in-out infinite}
+.pin .dot img{width:44px;height:44px;transform:rotate(45deg);border-radius:50%}
+.pin::after{content:"";width:22px;height:8px;border-radius:50%;background:rgba(0,0,0,.6);margin-top:6px;animation:shadow 2.4s ease-in-out infinite}
+.ripple{position:absolute;left:50%;top:46%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--gold);animation:ripple 2.4s ease-out infinite;opacity:0}
+.ripple.r2{animation-delay:1.2s}
+@keyframes bob{50%{transform:rotate(-45deg) translate(4px,-4px)}}
+@keyframes shadow{50%{transform:scale(.7);opacity:.5}}
+@keyframes ripple{0%{transform:scale(.4);opacity:.9}100%{transform:scale(6);opacity:0}}
+.map .open{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(11,10,8,.8);backdrop-filter:blur(8px);border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.map .open span{color:var(--gold)}
+.loc-info{display:grid;gap:14px;align-content:start}
+.info{display:flex;gap:16px;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--ink-2);align-items:flex-start;min-width:0}
+.info svg{width:24px;height:24px;color:var(--gold);flex:none;margin-top:3px}
+.info small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:4px}
+.info p{font-size:1rem;overflow-wrap:anywhere}
+.info a{color:var(--cream);text-decoration-color:var(--gold);text-underline-offset:4px}
+.info .sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+.copy-btn{margin-top:10px;font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:1px solid var(--line);color:var(--muted);padding:.4rem .8rem;border-radius:999px;cursor:pointer;transition:all .3s}
+.copy-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Final CTA */
+.final{position:relative;overflow:hidden;text-align:center;border-block:1px solid var(--line);background:radial-gradient(60% 120% at 50% 100%,rgba(212,166,74,.22),transparent 70%),var(--ink-2)}
+.final .wrap{display:grid;justify-items:center;gap:22px}
+.final img{width:130px;height:130px;animation:float 5s ease-in-out infinite}
+.final h2{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:900;letter-spacing:.03em}
+.final p{color:var(--muted);max-width:48ch;font-size:1.05rem}
+@keyframes float{50%{transform:translateY(-12px) rotate(3deg)}}
+
+/* Footer */
+footer{padding-block:56px 40px;background:var(--ink)}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
+.ft h4{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft a{color:var(--muted);text-decoration:none;transition:color .3s}
+.ft a:hover{color:var(--gold-hi)}
+.ft .about{display:grid;gap:14px;color:var(--muted);font-size:.95rem}
+.ft .about .brand{color:var(--cream)}
+.credit{margin-top:44px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}
+.dev{display:inline-flex;align-items:center;gap:12px;padding:.6rem .7rem .6rem 1.1rem;border-radius:999px;border:1px solid rgba(212,166,74,.4);background:linear-gradient(90deg,rgba(212,166,74,.1),transparent);text-decoration:none;color:var(--cream);transition:transform .4s,box-shadow .4s,border-color .4s;max-width:100%}
+.dev:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 40px -18px rgba(212,166,74,.7)}
+.dev b{color:var(--gold-hi)}
+.dev .wa{width:34px;height:34px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.dev .wa svg{width:18px;height:18px;color:#fff}
+.dev-txt{display:grid;line-height:1.25;min-width:0}
+.dev-txt small{color:var(--muted);font-size:.75rem}
+
+/* WhatsApp float */
+.wa-float{position:fixed;right:calc(env(safe-area-inset-right,0px) + 18px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:80;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);animation:waBlink 1.6s ease-in-out infinite;transition:transform .3s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:32px;height:32px}
+.wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:waRing 1.6s ease-out infinite;pointer-events:none}
+.wa-float::after{animation-delay:.8s}
+.wa-float .lbl{position:absolute;right:74px;white-space:nowrap;background:var(--cream);color:#1a1305;font-weight:800;font-size:.82rem;padding:.55rem .9rem;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);opacity:0;transform:translateX(10px);transition:opacity .4s,transform .4s;pointer-events:none}
+.wa-float .lbl::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:var(--cream)}
+.wa-float.hint .lbl,.wa-float:hover .lbl{opacity:1;transform:none}
+@keyframes waBlink{0%,100%{box-shadow:0 12px 30px -6px rgba(37,211,102,.6)}50%{box-shadow:0 0 0 6px rgba(37,211,102,.25),0 12px 40px 0 rgba(37,211,102,.9);filter:brightness(1.12)}}
+@keyframes waRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+
+/* Chatbot (top right) */
+.cb-launch{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:90;width:54px;height:54px;border-radius:50%;padding:0;border:0;background:none;cursor:pointer}
+.cb-launch img{width:54px;height:54px;border-radius:50%;box-shadow:0 8px 24px -6px rgba(0,0,0,.8);transition:transform .4s}
+.cb-launch:hover img{transform:scale(1.08) rotate(-4deg)}
+.cb-launch .on{position:absolute;right:1px;bottom:3px;width:13px;height:13px;border-radius:50%;background:var(--wa);border:2px solid var(--ink)}
+.cb-launch .on::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--wa);animation:waRing 1.8s ease-out infinite}
+.cb-launch .notif{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:999px;background:var(--pole-red);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--ink)}
+.cb-teaser{position:fixed;top:calc(env(safe-area-inset-top,0px) + 74px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:89;max-width:min(260px,calc(100vw - 32px));background:var(--cream);color:#1a1305;padding:12px 34px 12px 14px;border-radius:16px 4px 16px 16px;font-size:.88rem;font-weight:600;line-height:1.4;box-shadow:0 18px 40px -14px rgba(0,0,0,.8);transform-origin:top right;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .3s;cursor:pointer}
+.cb-teaser.on{transform:none;opacity:1;pointer-events:auto}
+.cb-teaser b{display:block;font-size:.8rem;color:var(--gold-lo)}
+.cb-teaser button{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:#5b4c32;line-height:1}
+.cb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 74px);right:calc(env(safe-area-inset-right,0px) + 12px);z-index:95;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100svh - env(safe-area-inset-top,0px) - 96px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(212,166,74,.4);box-shadow:0 40px 80px -20px rgba(0,0,0,.9);transform-origin:top right;transform:scale(.4) translateY(-20px);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s,visibility .5s}
+.cb.on{transform:none;opacity:1;visibility:visible}
+.cb-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(120deg,#2a2114,var(--ink-3));border-bottom:1px solid var(--line)}
+.cb-head img{width:44px;height:44px;border-radius:50%;flex:none}
+.cb-head div{flex:1;min-width:0;line-height:1.25}
+.cb-head b{display:block;font-size:.98rem}
+.cb-head span{font-size:.76rem;color:var(--wa);display:inline-flex;align-items:center;gap:6px}
+.cb-head span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.cb-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;font-size:1.2rem;flex:none}
+.cb-body{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;background:
+  radial-gradient(circle at 20% 10%,rgba(212,166,74,.06),transparent 40%),var(--ink-2)}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:.9rem;line-height:1.5;animation:msgIn .35s cubic-bezier(.2,.8,.2,1);overflow-wrap:anywhere}
+.msg a{color:var(--gold-hi);font-weight:700}
+.msg.bot{background:var(--ink-3);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--gold-grad);background-size:200% 100%;color:#1a1305;font-weight:600;border-top-right-radius:4px;align-self:flex-end}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:4px 0;font-variant-numeric:tabular-nums}
+.msg .row:last-child{border-bottom:0}
+.msg .cta{display:inline-flex;margin-top:8px;padding:.45rem .8rem;border-radius:999px;background:var(--gold);color:#1a1305;text-decoration:none;font-size:.8rem;font-weight:800}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:typ 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typ{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.cb-quick{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line);scrollbar-width:none}
+.cb-quick::-webkit-scrollbar{display:none}
+.cb-quick button{flex:none;font:inherit;font-size:.78rem;font-weight:700;padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(212,166,74,.45);background:transparent;color:var(--gold-hi);cursor:pointer;transition:background .25s,color .25s}
+.cb-quick button:hover{background:var(--gold);color:#1a1305}
+.cb-form{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink-3)}
+.cb-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:.7rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.cb-form input::placeholder{color:#7d725f}
+.cb-form input:focus{outline:none;border-color:var(--gold)}
+.cb-form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold-grad);color:#1a1305;cursor:pointer;display:grid;place-items:center;flex:none}
+.cb-form button svg{width:20px;height:20px}
+
+/* Reveal */
+.rv{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.pending{opacity:0;transform:translateY(40px)}
+.rv.pending.from-l{transform:translateX(-50px)}
+.rv.pending.from-r{transform:translateX(50px)}
+.rv.pending.zoom{transform:scale(.9)}
+
+/* Responsive */
+@media (min-width:1100px){.svc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:560px) and (max-width:1099px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc.feat{grid-column:span 2}}
+@media (max-width:960px){
+  .nav,.hdr .btn{display:none}
+  .burger{display:grid;margin-left:auto}
+  .exp,.space,.loc{grid-template-columns:minmax(0,1fr)}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}
+  .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gal figure:nth-child(4){grid-row:span 1}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .review{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+  .ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ft .about{grid-column:1/-1}
+  .scroll-cue{display:none}
+}
+@media (max-width:520px){
+  .hdr-in{height:66px}
+  .brand b{font-size:.95rem}
+  .brand img{width:40px;height:40px}
+  .hero-cta .btn{flex:1 1 100%}
+  .gal{grid-auto-rows:160px;gap:10px}
+  .space-main{min-height:520px}
+  .ft{grid-template-columns:minmax(0,1fr)}
+  .credit{justify-content:center;text-align:center}
+  .wa-float{width:58px;height:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .hero h1 .ch{opacity:1;transform:none}
+  .rv.pending{opacity:1;transform:none}
+}
+</style>
+
+<div id="loader" aria-hidden="true"><div><img src="assets/logo-sm.webp" alt=""><div class="bar"><i></i></div></div></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#inicio" aria-label="Bozza Barber Club, início">
+      <img src="assets/logo-sm.webp" alt="" width="46" height="46">
+      <span><b>BOZZA</b><small>Barber Club</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#espaco">Espaço</a>
+      <a href="#local">Localização</a>
+    </nav>
+    <a class="btn btn-gold" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a href="#servicos">Serviços</a>
+  <a href="#experiencia">Experiência</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#espaco">O espaço</a>
+  <a href="#local">Localização</a>
+  <a href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener" style="color:var(--gold)">Agendar horário →</a>
+</nav>
+
+<main>
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="hero-media" id="heroMedia">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/espaco-poster.jpg"><source src="assets/espaco.mp4" type="video/mp4"></video>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-in">
+    <a class="rating rv" href="https://www.google.com/maps/search/?api=1&query=Bozza+Barber+Club+Leme+SP" target="_blank" rel="noopener">
+      <span class="g">G</span><span class="stars">★★★★★</span><span><b>5,0</b> · 13 avaliações no Google</span>
+    </a>
+    <h1 aria-label="Bozza Barber Club"><span class="gold-text" id="heroTitle">BOZZA</span><span class="script">Barber Club</span></h1>
+    <p class="lead rv" style="--d:.5s">Corte na régua, barba alinhada e atendimento personalizado. A sua barbearia em Leme/SP, feita para quem cuida do próprio estilo.</p>
+    <div class="hero-cta rv" style="--d:.65s">
+      <a class="btn btn-gold" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar meu horário</a>
+      <a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a>
+    </div>
+    <div class="hero-meta rv" style="--d:.8s">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.1-7-12a7 7 0 1 1 14 0c0 5.9-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Jardim Amália, Leme/SP</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Cortes · Barba · Kids · Prótese capilar</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Role</div>
+</section>
+
+<div class="pole" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>CORTES</span><span class="o">BARBA</span><span>KIDS</span><span class="o">PRÓTESE CAPILAR</span><span>CORTE NA RÉGUA</span><span class="o">BARBOTERAPIA</span>
+    <span>CORTES</span><span class="o">BARBA</span><span>KIDS</span><span class="o">PRÓTESE CAPILAR</span><span>CORTE NA RÉGUA</span><span class="o">BARBOTERAPIA</span>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Serviços &amp; valores</span>
+      <h2>Tabela da casa, <span class="gold-text">sem surpresa</span></h2>
+      <p>Preço justo e acabamento caprichado. Escolha o serviço, reserve o horário pela agenda online e chegue só para relaxar na cadeira.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc rv tilt" style="--d:0s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div>
+        <h3>Corte</h3>
+        <p>Degradê, social, tesoura ou máquina. Acabamento na navalha e finalização com produto.</p>
+        <div class="price"><small>R$</small><b class="gold-text">30</b></div>
+        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc rv tilt" style="--d:.08s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9c0 6 3.6 11 8 11s8-5 8-11"/><path d="M8 13c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5"/><path d="M4 9V5M20 9V5"/></svg></div>
+        <h3>Barba</h3>
+        <p>Desenho, alinhamento e toalha quente. Barba no formato certo para o seu rosto.</p>
+        <div class="price"><small>R$</small><b class="gold-text">30</b></div>
+        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc feat rv tilt" style="--d:.16s">
+        <span class="tag">Combo</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l4 10h12l4-10-5 3-5-7-5 7z"/></svg></div>
+        <h3>Corte + Barba</h3>
+        <p>A experiência completa da Bozza. Visual renovado da cabeça à barba numa só visita.</p>
+        <div class="price"><small>R$</small><b class="gold-text">60</b></div>
+        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar combo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc rv tilt" style="--d:.24s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/><path d="M9 6c1 1 5 1 6-1"/></svg></div>
+        <h3>Kids</h3>
+        <p>Corte infantil com paciência e estilo. Do clássico ao risquinho que eles adoram.</p>
+        <div class="price"><span class="ask">Valor no agendamento</span></div>
+        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Ver valor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc rv tilt" style="--d:.32s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M5 12c0 4 3 8 7 8s7-4 7-8"/><path d="M7 9c2-1 4-1.5 5-1.5S15 8 17 9"/><path d="M12 3v2"/></svg></div>
+        <h3>Prótese capilar</h3>
+        <p>Aplicação e manutenção com discrição e naturalidade. Autoestima de volta no espelho.</p>
+        <div class="price"><span class="ask">Sob avaliação</span></div>
+        <a class="go" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar avaliação <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="sec" id="experiencia" style="background:linear-gradient(180deg,var(--ink),var(--ink-2) 40%,var(--ink))">
+  <div class="wrap exp">
+    <div class="phone-vid rv from-l">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/barba-poster.jpg"><source src="assets/barba.mp4" type="video/mp4"></video>
+      <div class="badge"><img src="assets/logo-sm.webp" alt=""><div><b>@bozzabarberclub</b><span>Barba na régua, do jeito certo</span></div></div>
+    </div>
+    <div class="exp-copy">
+      <span class="eyebrow rv">A experiência Bozza</span>
+      <h2 class="rv" style="--d:.08s">Mais que um corte. <span class="script" style="font-size:1.1em">um ritual.</span></h2>
+      <p class="rv" style="--d:.16s">Aqui o atendimento é detalhado, sem pressa e com foco no que você quer passar com o seu visual. Cada cliente sai com o acabamento que virou marca da casa: corte na régua.</p>
+      <ul class="pillars">
+        <li class="rv" style="--d:.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Atendimento personalizado</b><span>A gente ouve antes de cortar. O estilo é seu.</span></div></li>
+        <li class="rv" style="--d:.28s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 12l4-4M3 12l4 4"/><path d="M21 6v12"/></svg><div><b>Acabamento na régua</b><span>Contornos limpos e simétricos, conferidos no detalhe.</span></div></li>
+        <li class="rv" style="--d:.36s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg><div><b>Autoestima e identidade</b><span>Visual que combina com você e com a sua rotina.</span></div></li>
+      </ul>
+      <div class="stats rv" style="--d:.44s">
+        <div class="stat"><b class="gold-text" data-count="5" data-dec="1">5,0</b><span>Nota Google</span></div>
+        <div class="stat"><b class="gold-text" data-count="13">13</b><span>Avaliações</span></div>
+        <div class="stat"><b class="gold-text" data-count="4">4</b><span>Especialidades</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Galeria</span>
+      <h2>Trabalhos que <span class="gold-text">falam por si</span></h2>
+      <p>Alguns dos cortes que saíram da nossa cadeira. Toque na foto para ver em tamanho grande.</p>
+    </div>
+    <div class="gal">
+      <figure class="rv zoom"><img src="assets/corte-social.webp" alt="Corte social com degradê baixo e penteado para trás" loading="lazy"><figcaption><small>Degradê</small>Social com low fade</figcaption></figure>
+      <figure class="rv zoom" style="--d:.08s"><img src="assets/corte-jovem.webp" alt="Corte jovem com mechas e nuca degradê" loading="lazy"><figcaption><small>Estilo</small>Mechas e taper</figcaption></figure>
+      <figure class="rv zoom" style="--d:.16s"><img src="assets/kids.webp" alt="Corte infantil com degradê e risco lateral" loading="lazy"><figcaption><small>Kids</small>Degradê com risco</figcaption></figure>
+      <figure class="rv zoom" style="--d:.24s"><img src="assets/finalizacao.webp" alt="Barbeiro finalizando corte com escova e secador" loading="lazy"><figcaption><small>Clássico</small>Finalização com escova</figcaption></figure>
+      <figure class="rv zoom" style="--d:.32s"><img src="assets/barba-poster.jpg" alt="Cliente com barba alinhada recebendo acabamento" loading="lazy"><figcaption><small>Barba</small>Alinhamento completo</figcaption></figure>
+    </div>
+    <div class="ig-link rv"><a class="btn btn-ghost" href="https://www.instagram.com/bozzabarberclub/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Mais no @bozzabarberclub</a></div>
+  </div>
+</section>
+
+<!-- Space -->
+<section class="sec" id="espaco" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">O espaço</span>
+      <h2>Ambiente pensado para <span class="gold-text">você relaxar</span></h2>
+      <p>Cadeira confortável, luz certa, música boa e TV ligada. Um clube onde dá vontade de voltar.</p>
+    </div>
+    <div class="space">
+      <div class="space-main rv from-l">
+        <video muted loop playsinline preload="metadata" poster="assets/espaco-poster.jpg" data-autoplay><source src="assets/espaco.mp4" type="video/mp4"></video>
+        <div class="cap"><b>Bozza Barber Club</b><span>R. João Donadel, 628 · Jardim Amália, Leme/SP</span></div>
+      </div>
+      <div class="space-side">
+        <figure class="rv from-r"><img src="assets/espaco.webp" alt="Cadeira de barbeiro e prateleiras de produtos na Bozza Barber Club" loading="lazy"></figure>
+        <div class="chips rv from-r" style="--d:.1s"><span>Ar-condicionado</span><span>Produtos profissionais</span><span>Wi-Fi</span><span>TV e música</span><span>Agenda online</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Como agendar</span>
+      <h2>Seu horário em <span class="gold-text">menos de 1 minuto</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:0s"><span class="k">Passo um</span><h3>Escolha o serviço</h3><p>Corte, barba, combo, kids ou prótese capilar.</p></div>
+      <div class="step rv" style="--d:.1s"><span class="k">Passo dois</span><h3>Reserve na agenda online</h3><p>Veja os horários livres na Trinks e confirme o seu em poucos toques.</p></div>
+      <div class="step rv" style="--d:.2s"><span class="k">Passo três</span><h3>Chegue e relaxe</h3><p>Sem fila e sem espera. A cadeira já está esperando por você.</p></div>
+    </div>
+    <div class="rv" style="display:flex;justify-content:center;margin-top:28px"><a class="btn btn-gold" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar agora na Trinks</a></div>
+  </div>
+</section>
+
+<!-- Review -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="review rv zoom" id="review">
+      <div><div class="big gold-text">5,0</div><div class="stars"><i style="animation-delay:.1s">★</i><i style="animation-delay:.2s">★</i><i style="animation-delay:.3s">★</i><i style="animation-delay:.4s">★</i><i style="animation-delay:.5s">★</i></div></div>
+      <div><h3>Nota máxima no Google</h3><p>Todas as 13 avaliações dos clientes deram 5 estrelas para a Bozza Barber Club. Venha descobrir por quê.</p></div>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Bozza+Barber+Club+Leme+SP" target="_blank" rel="noopener">Ver no Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="sec" id="local" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Localização</span>
+      <h2>Fácil de chegar, <span class="gold-text">difícil de sair</span></h2>
+    </div>
+    <div class="loc">
+      <a class="map rv from-l" href="https://www.google.com/maps/dir/?api=1&destination=R.+Jo%C3%A3o+Donadel,+628+-+Jardim+Am%C3%A1lia,+Leme+-+SP,+13610-350" target="_blank" rel="noopener" aria-label="Abrir rota no Google Maps">
+        <svg class="streets" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#3a3223" stroke-width="10" stroke-linecap="round"><path d="M-20 120 L420 90"/><path d="M-20 260 L420 300"/><path d="M120 -20 L150 400"/><path d="M300 -20 L270 400"/></g>
+          <g fill="none" stroke="#2a2418" stroke-width="5"><path d="M-20 190 L420 200"/><path d="M60 -20 L40 400"/><path d="M360 -20 L370 400"/><path d="M210 -20 L205 400"/></g>
+          <path d="M-20 330 C 100 300, 200 360, 420 320" fill="none" stroke="#8a6424" stroke-width="3" stroke-dasharray="8 8"/>
+        </svg>
+        <span class="ripple"></span><span class="ripple r2"></span>
+        <div class="pin"><div class="dot"><img src="assets/logo-sm.webp" alt=""></div></div>
+        <div class="open"><b>Traçar rota até a Bozza</b><span>Abrir no Maps →</span></div>
+      </a>
+      <div class="loc-info">
+        <div class="info rv from-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.1-7-12a7 7 0 1 1 14 0c0 5.9-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Endereço</small><p id="addr">R. João Donadel, 628 - Jardim Amália/Capitólio, Leme - SP, 13610-350</p><button class="copy-btn" id="copyAddr" type="button">Copiar endereço</button></div></div>
+        <div class="info rv from-r" style="--d:.08s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Horários</small><p>Horários livres em tempo real na agenda online</p><p class="sub">Escolha o dia e a hora que preferir direto na Trinks.</p></div></div>
+        <div class="info rv from-r" style="--d:.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><small>Agendamento</small><p><a href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">trinks.com/bozza-barber-club</a></p></div></div>
+        <div class="info rv from-r" style="--d:.24s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><small>Instagram</small><p><a href="https://www.instagram.com/bozzabarberclub/" target="_blank" rel="noopener">@bozzabarberclub</a></p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="sec final">
+  <div class="wrap">
+    <img class="rv zoom" src="assets/logo.webp" alt="Logo Bozza Barber Club">
+    <h2 class="rv">Bora dar um <span class="gold-text">trato no visual?</span></h2>
+    <p class="rv">Reserve agora e garanta o seu horário na cadeira da Bozza.</p>
+    <div class="hero-cta rv" style="justify-content:center">
+      <a class="btn btn-gold" href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agendar meu horário</a>
+      <a class="btn btn-ghost" href="#" data-wa>Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="pole" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="about">
+        <a class="brand" href="#inicio"><img src="assets/logo-sm.webp" alt="" width="46" height="46"><span><b>BOZZA</b><small>Barber Club</small></span></a>
+        <p>Barbearia em Leme/SP focada em atendimento personalizado, estilo e cuidado visual. Cortes, barba, kids e prótese capilar.</p>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <ul><li><a href="#servicos">Serviços e preços</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#espaco">O espaço</a></li><li><a href="#local">Como chegar</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="https://www.trinks.com/bozza-barber-club" target="_blank" rel="noopener">Agenda online</a></li><li><a href="https://www.instagram.com/bozzabarberclub/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#" data-wa>WhatsApp</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Bozza+Barber+Club+Leme+SP" target="_blank" rel="noopener">Google</a></li></ul>
+      </div>
+    </div>
+    <div class="credit">
+      <span>© <span id="yr">2026</span> Bozza Barber Club · Leme/SP</span>
+      <a class="dev" href="https://wa.me/5591991198584?text=Ol%C3%A1%2C%20Rodrigo!%20Vi%20o%20site%20da%20Bozza%20Barber%20Club%20e%20quero%20saber%20como%20ter%20um%20site%20como%20esse!" target="_blank" rel="noopener">
+        <span class="dev-txt"><span>Site criado por <b>Rodrigo Pinheiro</b></span><small>Quer um site como esse? Chama no WhatsApp: (91) 99119-8584</small></span>
+        <span class="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp floating -->
+<a class="wa-float" id="waFloat" href="#" data-wa target="_blank" rel="noopener" aria-label="Falar com a Bozza no WhatsApp">
+  <span class="lbl">Fale com a gente!</span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg>
+</a>
+
+<!-- Chatbot -->
+<button class="cb-launch" id="cbLaunch" aria-label="Abrir atendimento virtual" aria-expanded="false" aria-controls="cb">
+  <img src="assets/avatar.webp" alt=""><span class="on"></span><span class="notif" id="cbNotif">1</span>
+</button>
+<div class="cb-teaser" id="cbTeaser" role="status"><b>Bozza · atendimento</b>Fala, parceiro! Quer saber preços ou agendar um horário? Toque aqui 👋<button type="button" id="cbTeaserX" aria-label="Fechar aviso">×</button></div>
+<section class="cb" id="cb" aria-label="Atendimento virtual Bozza" aria-hidden="true">
+  <div class="cb-head">
+    <img src="assets/avatar.webp" alt="">
+    <div><b>Atendimento Bozza</b><span>Online agora</span></div>
+    <button class="cb-x" id="cbX" type="button" aria-label="Fechar atendimento">×</button>
+  </div>
+  <div class="cb-body" id="cbBody" aria-live="polite"></div>
+  <div class="cb-quick" id="cbQuick"></div>
+  <form class="cb-form" id="cbForm" autocomplete="off">
+    <input id="cbInput" type="text" placeholder="Digite sua dúvida..." aria-label="Sua pergunta">
+    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
+  </form>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" id="lbX" aria-label="Fechar">×</button><img alt="" id="lbImg"></div>
+
+<script>
+/* ===== Configuração fácil de trocar ===== */
+const CONFIG = {
+  // Coloque aqui o WhatsApp da barbearia (só números, com 55 + DDD). Ex.: "5519999999999"
+  whatsBarbearia: "",
+  agenda: "https://www.trinks.com/bozza-barber-club",
+  instagram: "https://www.instagram.com/bozzabarberclub/",
+  maps: "https://www.google.com/maps/dir/?api=1&destination=R.+Jo%C3%A3o+Donadel,+628+-+Jardim+Am%C3%A1lia,+Leme+-+SP,+13610-350",
+  msgWhats: "Olá! Vim pelo site e quero agendar um horário na Bozza Barber Club."
+};
+const waLink = CONFIG.whatsBarbearia
+  ? `https://wa.me/${CONFIG.whatsBarbearia}?text=${encodeURIComponent(CONFIG.msgWhats)}`
+  : CONFIG.agenda;
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink; a.target = '_blank'; a.rel = 'noopener'; });
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* Loader */
+const hideLoader = () => $('#loader').classList.add('done');
+window.addEventListener('load', () => setTimeout(hideLoader, 350));
+setTimeout(hideLoader, 1800);
+
+/* Hero title letters */
+(() => {
+  const t = $('#heroTitle'); if (!t || reduce) return; t.classList.remove('gold-text');
+  const txt = t.textContent; t.textContent = '';
+  [...txt].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch gold-text'; s.textContent = c; s.style.animationDelay = (0.35 + i * 0.08) + 's'; t.appendChild(s); });
+})();
+
+/* Reveal on scroll: only things below the fold start hidden */
+(() => {
+  const els = [...document.querySelectorAll('.rv')];
+  if (!('IntersectionObserver' in window) || reduce) return;
+  const vh = innerHeight;
+  els.forEach(el => { if (el.getBoundingClientRect().top > vh * 0.95) el.classList.add('pending'); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.remove('pending')), 12000);
+})();
+
+/* Header, progress, parallax */
+const hdr = $('#hdr'), prog = $('#progress'), heroMedia = $('#heroMedia');
+let ticking = false;
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  hdr.classList.toggle('scrolled', y > 30);
+  prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  if (!reduce && y < innerHeight * 1.2) heroMedia.style.transform = `translateY(${y * 0.3}px) scale(${1 + y * 0.0002})`;
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+onScroll();
+
+/* Hero glow follows pointer */
+const hero = $('.hero');
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+
+/* Mobile menu */
+const burger = $('#burger');
+burger.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); });
+document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
+
+/* Tilt cards */
+if (!reduce && matchMedia('(hover:hover)').matches) {
+  document.querySelectorAll('.tilt').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`; });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+}
+
+/* Counters */
+(() => {
+  const els = document.querySelectorAll('[data-count]');
+  if (!('IntersectionObserver' in window) || reduce) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 1400), v = end * (1 - Math.pow(1 - p, 3)); el.textContent = v.toFixed(dec).replace('.', ','); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* Play videos only when visible */
+(() => {
+  const vids = document.querySelectorAll('video');
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+  vids.forEach(v => io.observe(v));
+})();
+
+/* Lightbox */
+const lb = $('#lb'), lbImg = $('#lbImg');
+document.querySelectorAll('.gal figure').forEach(f => f.addEventListener('click', () => { const i = f.querySelector('img'); lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('on'); }));
+const closeLb = () => lb.classList.remove('on');
+lb.addEventListener('click', e => { if (e.target !== lbImg) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); closeChat(); } });
+
+/* Copy address */
+$('#copyAddr').addEventListener('click', e => {
+  const b = e.currentTarget, txt = $('#addr').textContent;
+  const ok = () => { b.textContent = 'Endereço copiado ✓'; setTimeout(() => b.textContent = 'Copiar endereço', 2200); };
+  try { navigator.clipboard.writeText(txt).then(ok, () => { selectText(); }); } catch (_) { selectText(); }
+  function selectText() { const r = document.createRange(); r.selectNodeContents($('#addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionado, é só copiar'; }
+});
+$('#yr').textContent = new Date().getFullYear();
+
+/* WhatsApp hint */
+setTimeout(() => { const w = $('#waFloat'); w.classList.add('hint'); setTimeout(() => w.classList.remove('hint'), 5000); }, 6000);
+
+/* ===== Chatbot ===== */
+const cb = $('#cb'), body = $('#cbBody'), quick = $('#cbQuick'), input = $('#cbInput'), launch = $('#cbLaunch'), teaser = $('#cbTeaser');
+const A = (href, t) => `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
+const CTA = (href, t) => `<a class="cta" href="${href}" target="_blank" rel="noopener">${t}</a>`;
+const FAQ = [
+  { id:'precos', label:'💈 Preços', keys:['preco','preço','valor','quanto','custa','tabela','r$','caro','barato'],
+    a:`Nossa tabela:<div class="row"><span>Corte</span><b>R$ 30</b></div><div class="row"><span>Barba</span><b>R$ 30</b></div><div class="row"><span>Combo corte + barba</span><b>R$ 60</b></div><div class="row"><span>Kids</span><b>na agenda</b></div><div class="row"><span>Prótese capilar</span><b>sob avaliação</b></div>${CTA(CONFIG.agenda,'Agendar agora')}` },
+  { id:'agendar', label:'📅 Agendar', keys:['agend','marcar','horario livre','reserva','vaga','trinks','hoje','amanha','amanhã'],
+    a:`É rapidinho! Você agenda pela nossa agenda online na Trinks: escolhe o serviço, o dia e o horário livre, e confirma. ${CTA(CONFIG.agenda,'Abrir agenda online')}` },
+  { id:'horarios', label:'🕐 Horários', keys:['hora','horário','horario','abre','fecha','funciona','aberto','domingo','sabado','sábado','segunda','feriado'],
+    a:`Os horários disponíveis aparecem em tempo real na agenda online. Lá você vê os dias e horários livres da semana e já garante o seu. ${CTA(CONFIG.agenda,'Ver horários livres')}` },
+  { id:'endereco', label:'📍 Endereço', keys:['onde','endereço','endereco','local','fica','chegar','rota','mapa','rua','bairro','localiza'],
+    a:`Estamos na <b>R. João Donadel, 628 - Jardim Amália/Capitólio, Leme - SP, 13610-350</b>. ${CTA(CONFIG.maps,'Abrir rota no Maps')}` },
+  { id:'servicos', label:'✂️ Serviços', keys:['servi','faz','fazem','oferec','trabalh','tipo de corte','degrade','degradê','fade'],
+    a:`Na Bozza você encontra:<ul><li><b>Cortes</b>: degradê, social, tesoura, máquina</li><li><b>Barba</b>: desenho, alinhamento e toalha quente</li><li><b>Combo</b> corte + barba</li><li><b>Kids</b>: corte infantil</li><li><b>Prótese capilar</b>: aplicação e manutenção</li></ul>` },
+  { id:'pagamento', label:'💳 Pagamento', keys:['pag','pix','cart','débito','debito','crédito','credito','dinheiro','parcel'],
+    a:`Aceitamos Pix, cartão de débito e crédito e dinheiro. Se tiver alguma dúvida sobre a forma de pagamento, é só chamar a gente.` },
+  { id:'kids', label:'👦 Kids', keys:['kid','criança','crianca','filho','infantil','menino','bebe','bebê'],
+    a:`Atendemos a criançada sim! Corte infantil com paciência e estilo, do clássico ao risquinho. O valor aparece na hora de agendar. ${CTA(CONFIG.agenda,'Agendar corte kids')}` },
+  { id:'protese', label:'🧑‍🦲 Prótese capilar', keys:['prótese','protese','calvic','careca','queda','entrada','capilar','peruca'],
+    a:`Fazemos aplicação e manutenção de prótese capilar, com discrição e resultado natural. O valor depende de uma avaliação. ${CTA(CONFIG.agenda,'Agendar avaliação')}` },
+  { id:'combo', label:'🔥 Combo', keys:['combo','pacote','corte e barba','corte + barba','completo'],
+    a:`O combo corte + barba sai por <b>R$ 60</b> e é a experiência completa da casa. ${CTA(CONFIG.agenda,'Agendar combo')}` },
+  { id:'espera', label:'🚶 Sem agendar?', keys:['sem agend','encaixe','chegar direto','ordem de chegada','fila','espera','walk'],
+    a:`Recomendamos sempre agendar, assim você chega e já senta na cadeira, sem fila. Se quiser tentar um encaixe, fale com a gente antes. ${CTA(CONFIG.agenda,'Ver horários livres')}` },
+  { id:'contato', label:'📲 Contato', keys:['whats','zap','contato','telefone','ligar','falar','numero','número','atendente','humano','pessoa'],
+    a:`Você pode falar com a gente pelo ${A(waLink,'WhatsApp')} ou pelo Instagram ${A(CONFIG.instagram,'@bozzabarberclub')}. ${CTA(waLink,'Chamar no WhatsApp')}` },
+  { id:'avaliacao', label:'⭐ Avaliações', keys:['avalia','nota','estrela','google','review','bom','confi','recomend'],
+    a:`Temos nota <b>5,0 ★</b> no Google, com 13 avaliações, todas de 5 estrelas. ${CTA('https://www.google.com/maps/search/?api=1&query=Bozza+Barber+Club+Leme+SP','Ver no Google')}` },
+  { id:'insta', label:'📸 Instagram', keys:['insta','foto','trabalhos','portf','rede social'],
+    a:`Siga a gente no Instagram ${A(CONFIG.instagram,'@bozzabarberclub')} e veja os cortes da semana.` },
+];
+const ORDER = ['precos','agendar','horarios','endereco','servicos','pagamento','combo','kids','protese','espera','avaliacao','contato'];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+let started = false;
+
+function addMsg(html, who) {
+  const m = document.createElement('div'); m.className = 'msg ' + who; m.innerHTML = html; body.appendChild(m); body.scrollTop = body.scrollHeight; return m;
+}
+function botSay(html, delay = 650) {
+  const t = document.createElement('div'); t.className = 'msg bot typing'; t.innerHTML = '<i></i><i></i><i></i>'; body.appendChild(t); body.scrollTop = body.scrollHeight;
+  return new Promise(r => setTimeout(() => { t.remove(); addMsg(html, 'bot'); r(); }, reduce ? 50 : delay));
+}
+function renderQuick() {
+  quick.innerHTML = '';
+  ORDER.forEach(id => { const f = FAQ.find(x => x.id === id); const b = document.createElement('button'); b.type = 'button'; b.textContent = f.label; b.addEventListener('click', () => ask(f.label, f)); quick.appendChild(b); });
+}
+function match(q) {
+  const n = norm(q); let best = null, score = 0;
+  FAQ.forEach(f => { let s = 0; f.keys.forEach(k => { if (n.includes(norm(k))) s += k.length; }); if (s > score) { score = s; best = f; } });
+  return best;
+}
+async function ask(text, f) {
+  addMsg(text.replace(/</g,'&lt;'), 'me');
+  const n = norm(text);
+  if (!f && /^(oi|ola|bom dia|boa tarde|boa noite|e ai|eai|salve|fala)/.test(n)) return botSay('Fala, parceiro! 👊 Em que posso te ajudar? Escolha um assunto abaixo ou digite sua dúvida.');
+  if (!f && /(obrigad|valeu|vlw|show|top|beleza)/.test(n)) return botSay('Tamo junto! Qualquer coisa é só chamar. Te esperamos na Bozza! 💈');
+  f = f || match(text);
+  if (f) await botSay(f.a, 700 + Math.min(800, f.a.length * 2));
+  else await botSay(`Boa pergunta! Essa eu prefiro que um dos nossos barbeiros te responda. ${CTA(waLink,'Falar com a equipe')}<br><br>Ou escolha um dos assuntos abaixo 👇`);
+}
+async function openChat() {
+  cb.classList.add('on'); cb.setAttribute('aria-hidden', 'false'); launch.setAttribute('aria-expanded', 'true');
+  teaser.classList.remove('on'); $('#cbNotif').hidden = true;
+  if (!started) {
+    started = true; renderQuick();
+    await botSay('Fala, parceiro! 👊 Bem-vindo à <b>Bozza Barber Club</b>.', 400);
+    await botSay('Sou o atendimento virtual da casa. Posso te ajudar com preços, horários, endereço, agendamento e muito mais. É só tocar num assunto abaixo ou digitar sua dúvida.', 800);
+  }
+  setTimeout(() => { if (matchMedia('(hover:hover)').matches) input.focus(); }, 400);
+}
+function closeChat() { cb.classList.remove('on'); cb.setAttribute('aria-hidden', 'true'); launch.setAttribute('aria-expanded', 'false'); }
+launch.addEventListener('click', () => cb.classList.contains('on') ? closeChat() : openChat());
+$('#cbX').addEventListener('click', closeChat);
+teaser.addEventListener('click', e => { if (e.target.id === 'cbTeaserX') { e.stopPropagation(); teaser.classList.remove('on'); return; } openChat(); });
+$('#cbForm').addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (!v) return; input.value = ''; ask(v); });
+setTimeout(() => { if (!cb.classList.contains('on')) teaser.classList.add('on'); }, 3500);
+setTimeout(() => teaser.classList.remove('on'), 14000);
+</script>
